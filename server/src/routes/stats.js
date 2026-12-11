@@ -106,6 +106,16 @@ router.get('/history', async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
+/** Deletes every saved play for this user and resets the sync marker. */
+router.delete('/history', async (req, res, next) => {
+  try {
+    const { deletedCount } = await Play.deleteMany({ user: req.user._id });
+    req.user.lastSyncedAt = undefined;
+    await req.user.save();
+    res.json({ deleted: deletedCount });
+  } catch (e) { next(e); }
+});
+
 router.post('/sync', async (req, res, next) => {
   try { res.json({ added: await syncUser(req.user) }); } catch (e) { next(e); }
 });

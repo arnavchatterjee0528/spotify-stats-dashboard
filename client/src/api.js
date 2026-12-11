@@ -19,6 +19,7 @@ export const api = {
   genres: (range) => request(`/stats/genres?range=${range}`),
   recent: () => request('/stats/recent'),
   history: (days) => request(`/stats/history?days=${days}&tz=${encodeURIComponent(tz)}`),
+  clearHistory: () => request('/stats/history', { method: 'DELETE' }),
   sync: () => request('/stats/sync', { method: 'POST' }),
   wrapped: (range) => request(`/stats/wrapped?range=${range}`),
 };
