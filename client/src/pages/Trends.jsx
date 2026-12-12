@@ -21,6 +21,12 @@ export default function Trends() {
     try { await api.sync(); setSyncTick((n) => n + 1); } finally { setSyncing(false); }
   };
 
+  const clearHistory = async () => {
+    if (!window.confirm('Delete all saved plays from the database? Sync now will fetch your last 50 plays again.')) return;
+    setSyncing(true);
+    try { await api.clearHistory(); setSyncTick((n) => n + 1); } finally { setSyncing(false); }
+  };
+
   return (
     <section>
       <div className="section-head">
@@ -34,7 +40,9 @@ export default function Trends() {
       <p className="muted small">
         Built from plays saved by the background sync.{' '}
         {data?.lastSyncedAt && `Last play saved ${new Date(data.lastSyncedAt).toLocaleString()}. `}
-        <button className="link" onClick={syncNow} disabled={syncing}>{syncing ? 'Syncing…' : 'Sync now'}</button>
+        <button className="link" onClick={syncNow} disabled={syncing}>{syncing ? 'Working…' : 'Sync now'}</button>
+        {' · '}
+        <button className="link" onClick={clearHistory} disabled={syncing}>Clear saved history</button>
       </p>
       <Status loading={loading} error={error}
         empty={data?.totalPlays === 0 && 'No saved plays in this period yet. Play some music, then hit Sync now.'}>

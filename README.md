@@ -83,6 +83,7 @@ All `/api/stats` routes need the login cookie. `range` is `short_term`, `medium_
 | GET | `/api/stats/recent` | Last 50 plays (live from Spotify) |
 | GET | `/api/stats/history?days=30&tz=` | Trends from stored plays |
 | POST | `/api/stats/sync` | Sync recently played now |
+| DELETE | `/api/stats/history` | Delete all saved plays for the current user |
 | GET | `/api/stats/wrapped?range=` | Data for the Wrapped card |
 
 ## How the history sync works
